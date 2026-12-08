@@ -1,0 +1,106 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "parentId": null,
+      "name": "개발",
+      "color": "#A78BFA"
+    },
+    {
+      "id": 2,
+      "parentId": 1,
+      "name": "Spring Boot",
+      "color": "#86D9B5"
+    },
+    {
+      "id": 3,
+      "parentId": 1,
+      "name": "React · Next.js",
+      "color": "#7DB8F5"
+    },
+    {
+      "id": 4,
+      "parentId": null,
+      "name": "인프라",
+      "color": "#5CC6E8"
+    },
+    {
+      "id": 5,
+      "parentId": 4,
+      "name": "홈서버",
+      "color": "#FFB38A"
+    },
+    {
+      "id": 6,
+      "parentId": 4,
+      "name": "도메인 · DNS",
+      "color": "#F2A7D0"
+    },
+    {
+      "id": 7,
+      "parentId": null,
+      "name": "기록",
+      "color": "#F59CBC"
+    },
+    {
+      "id": 8,
+      "parentId": 7,
+      "name": "회고",
+      "color": "#C4B5FD"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "categoryId": 2,
+      "title": "관리자 로그인은 세션 쿠키로",
+      "content": "글을 쓰는 사람이 한 명뿐인 서비스라면 인증은 단순하게 시작할 수 있다.\n\n세션 쿠키에 HttpOnly를 붙이면 스크립트에서 값을 읽을 수 없다.",
+      "images": [
+        "images/post1-1.png",
+        "images/post1-2.png"
+      ],
+      "createdAt": "2026-11-28"
+    },
+    {
+      "id": 2,
+      "categoryId": 3,
+      "title": "해시 라우터로 화면 바꾸기",
+      "content": "주소의 # 뒤가 바뀌어도 브라우저는 서버에 새로 요청하지 않는다.\n\nhashchange 이벤트를 받아 화면만 다시 그리면 간단한 SPA가 된다.",
+      "images": [
+        "images/post2-1.png"
+      ],
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": 3,
+      "categoryId": 5,
+      "title": "홈서버에 도커로 올리기",
+      "content": "컨테이너로 올리면 실행 환경을 파일로 남길 수 있다.\n\n터널을 쓰면 포트를 열지 않고도 서비스를 공개할 수 있다.",
+      "images": [
+        "images/post3-1.png",
+        "images/post3-2.gif"
+      ],
+      "createdAt": "2026-12-02"
+    },
+    {
+      "id": 4,
+      "categoryId": 6,
+      "title": "도메인과 DNS 레코드 정리",
+      "content": "A 레코드는 이름을 IP 주소로, CNAME 레코드는 이름을 다른 이름으로 연결한다.",
+      "images": [
+        "images/post4-1.png"
+      ],
+      "createdAt": "2026-12-04"
+    },
+    {
+      "id": 5,
+      "categoryId": 8,
+      "title": "작게 만들고 끝까지 가 보기",
+      "content": "처음부터 크게 만들기보다 작은 범위를 정해 끝까지 만들어 보기로 했다.\n\n필요한 것은 만들면서 늘린다.",
+      "images": [
+        "images/post5-1.png"
+      ],
+      "createdAt": "2026-12-06"
+    }
+  ]
+}
