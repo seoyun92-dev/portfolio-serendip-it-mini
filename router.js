@@ -1,0 +1,18 @@
+import { renderPosts } from "./components/PostList.js";
+import { renderPostDetail } from "./components/PostDetail.js";
+
+export const router = (data) => {
+  const POST_PREFIX = "#/posts/";
+  const hash = location.hash;
+  const $app = document.getElementById("app");
+  // $app 비우기
+  $app.replaceChildren();
+  // hash가 "#/posts/"로 시작하면 id 꺼내기
+  if (hash.startsWith(POST_PREFIX)) {
+    const id = hash.slice(POST_PREFIX.length); // "#/posts/" 뒤가 전부 id
+    renderPostDetail(data, id);
+    return;
+  }
+  // 아니면 포스트 목록 가져오기
+  renderPosts(data);
+};
