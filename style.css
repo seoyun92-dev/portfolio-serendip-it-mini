@@ -1,3 +1,9 @@
+#app {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 8px 16px;
+}
+
 body {
   margin: 0;
 }
@@ -34,7 +40,7 @@ body {
 .post-header,
 .post-title,
 .post-content {
-  margin: 8px 16px;
+  margin: 8px 0;
 }
 
 .post-createdAt {
@@ -46,4 +52,34 @@ body {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
+}
+
+.post-detail-category,
+.post-detail-title,
+.post-detail-createdAt,
+.post-detail-content {
+  margin: 8px 0;
+}
+
+.post-detail-createdAt {
+  font-size: 12px;
+  text-align: right;
+}
+.post-detail-content {
+  white-space: pre-line;
+}
+
+.post-detail-image {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.post-detail-back {
+  margin: 8px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }

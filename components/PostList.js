@@ -12,6 +12,11 @@ export const renderPosts = (data) => {
     const $post = createEl("li", "post");
     $postList.appendChild($post);
 
+    // 글을 누르면 주소가 #/posts/{id}로 바뀌도록!
+    $post.addEventListener("click", () => {
+      location.hash = `#/posts/${post.id}`;
+    });
+
     const $postImages = createEl("div", "post-images");
     $post.appendChild($postImages);
     // image
