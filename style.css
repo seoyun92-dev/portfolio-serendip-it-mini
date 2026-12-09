@@ -1,0 +1,49 @@
+body {
+  margin: 0;
+}
+.post-list {
+  list-style: none;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 0;
+}
+.post {
+  margin-bottom: 32px;
+}
+
+.post-images {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.post-image {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 글자 시작선 맞추기 */
+.post-header,
+.post-title,
+.post-content {
+  margin: 8px 16px;
+}
+
+.post-createdAt {
+  font-size: 12px;
+}
+
+.post-content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
