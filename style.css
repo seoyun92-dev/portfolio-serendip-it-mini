@@ -83,3 +83,91 @@ body {
   font: inherit;
   cursor: pointer;
 }
+
+/* ---------- 카테고리 필터 ---------- */
+.group-categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid #eee9f8;
+  margin-bottom: 12px;
+}
+
+/* 그룹: 알약 버튼 */
+.group {
+  position: relative;
+  flex: none;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #d9cff5;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #4a3a7a;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+/* 눌리는 영역을 위아래로 넓힘 (44px) */
+.group::before,
+.category::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+/* 선택한 그룹 */
+.group.active {
+  background: #6a49b8;
+  border-color: #6a49b8;
+  color: #ffffff;
+}
+/* 그룹 안의 카테고리를 골랐을 때의 부모 그룹 */
+.group.active-parent {
+  background: #efe9fc;
+  border-color: #b9a5ee;
+  color: #4a2f99;
+}
+
+/* 하위 카테고리: 연한 띠 안에 색 점 + 글자 */
+.sub-category {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: -4px 0 12px 8px;
+  padding: 0 12px;
+  background: #f6f2fd;
+  border-radius: 12px;
+}
+.category {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5b4a8a;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.category-name {
+  line-height: 20px;
+  border-bottom: 2px solid transparent;
+}
+.category.active {
+  color: #4a2f99;
+  font-weight: 700;
+}
+.category.active .category-name {
+  border-bottom-color: #6a49b8;
+}

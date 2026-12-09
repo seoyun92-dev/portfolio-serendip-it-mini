@@ -1,14 +1,28 @@
 import { createEl } from "../dom.js";
+import { state } from "../state.js";
 
-export const renderPosts = (data) => {
-  const posts = data.posts;
-  const categories = data.categories;
+export const renderPosts = () => {
+  const posts = state.data.posts;
+  const categories = state.data.categories;
+  const { t, id } = state.filter;
 
-  const $app = document.getElementById("app");
+  // 필터 조건에 맞는 글만 남김 (true면 남기고 false면 뺌)
+  const filteredPosts = posts.filter((post) => {
+    if (t === "all") return true; // 전체: 다 보여줌
+    if (t === "cat") return post.categoryId === id; // 카테고리: 글의 categoryId가 같은 것만
+    // 그룹: 글에는 그룹 id가 없고 categoryId만 있음
+    // ① 글의 categoryId로 카테고리를 찾고 ② 그 카테고리의 parentId가 그룹 id와 같은지 비교
+    const category = categories.find((c) => c.id === post.categoryId);
+    return category.parentId === id;
+  });
+
+  const $listArea = document.querySelector(".list-area");
+  $listArea.replaceChildren();
+
   const $postList = createEl("ul", "post-list");
-  $app.appendChild($postList);
+  $listArea.appendChild($postList);
 
-  posts.forEach((post) => {
+  filteredPosts.forEach((post) => {
     const $post = createEl("li", "post");
     $postList.appendChild($post);
 
