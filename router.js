@@ -1,5 +1,7 @@
 import { renderPosts } from "./components/PostList.js";
 import { renderPostDetail } from "./components/PostDetail.js";
+import { renderCategoryFilter } from "./components/CategoryFilter.js";
+import { createEl } from "./dom.js";
 
 export const router = (data) => {
   const POST_PREFIX = "#/posts/";
@@ -14,5 +16,9 @@ export const router = (data) => {
     return;
   }
   // 아니면 포스트 목록 가져오기
-  renderPosts(data);
+  const $filterArea = createEl("div", "filter-area");
+  const $listArea = createEl("div", "list-area");
+  $app.append($filterArea, $listArea);
+  renderCategoryFilter();
+  renderPosts();
 };
