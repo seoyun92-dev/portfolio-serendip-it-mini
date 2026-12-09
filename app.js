@@ -1,29 +1,5 @@
-const fetchPosts = async () => {
-  try {
-    const response = await fetch("./data.json");
-    if (!response.ok) throw new Error("데이터를 불러오지 못했습니다.");
-    return await response.json();
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-const renderPosts = (posts) => {
-  const $app = document.getElementById("app");
-  const $postList = createEl("ul", "post-list");
-  posts.forEach((post) => {
-    const $postTitle = createEl("li", "post-title", post.title);
-    $postList.appendChild($postTitle);
-  });
-  $app.appendChild($postList);
-};
-
-function createEl(tag, className, text) {
-  const $tag = document.createElement(tag);
-  if (className) $tag.className = className;
-  if (text) $tag.textContent = text;
-  return $tag;
-}
+import { fetchPosts } from "./api.js";
+import { renderPosts } from "./components/PostList.js";
 
 const init = async () => {
   const data = await fetchPosts();
