@@ -32,6 +32,8 @@ export const renderPostForm = () => {
   $postFormCategories.id = "post-form-categories";
   $postFormCategoriesArea.append($postFormCategoriesLabel, $postFormCategories);
 
+  let selectedCategoryId = null;
+
   // 카테고리 칸을 누르면 → 배경 + 선택 창을 "새로 만들어" 붙임
   $postFormCategories.addEventListener("click", () => {
     // 1. 배경(화면 전체를 덮는 반투명 막)과 선택 창 만들기
@@ -40,7 +42,13 @@ export const renderPostForm = () => {
     const $postFormBackground = createEl("div", "post-form-background");
     const $selectCategoryModal = createEl("section", "select-category-modal");
 
-    // 2. 선택 창 안의 고정된 틀은 HTML 문자열로 한 번에 넣음
+    // 2. 닫기 함수
+    const closeModal = () => {
+      $postFormBackground.remove();
+      $selectCategoryModal.remove();
+    };
+
+    // 3. 선택 창 안의 고정된 틀은 HTML 문자열로 한 번에 넣음
     //    (글자가 바뀌지 않는 부분만! 데이터로 만드는 카테고리 버튼은 createEl로)
     $selectCategoryModal.innerHTML = `
       <div class="select-category-header">
@@ -73,19 +81,21 @@ export const renderPostForm = () => {
       // 거른 카테고리 이름을 그룹 이름 아래에 붙이기
       groupCategories.forEach((category) => {
         const $category = createEl("button", "select-category-item");
+        if (category.id === selectedCategoryId)
+          $category.classList.add("active");
         const $dot = createEl("span", "select-category-dot");
         $dot.style.background = category.color;
         const $name = createEl("span", "select-category-name", category.name);
         $category.append($dot, $name);
         $categoryList.append($category);
+
+        $category.addEventListener("click", () => {
+          selectedCategoryId = category.id;
+          $postFormCategories.textContent = `${group.name} > ${category.name}`;
+          closeModal();
+        });
       });
     });
-
-    // 3. 닫기 함수
-    const closeModal = () => {
-      $postFormBackground.remove();
-      $selectCategoryModal.remove();
-    };
 
     // 4. 닫는 방법 두 가지: ✕ 버튼, 배경 누르기
     const $close = $selectCategoryModal.querySelector(".select-category-close");
