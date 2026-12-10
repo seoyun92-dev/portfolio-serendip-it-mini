@@ -2,6 +2,7 @@ import { renderPosts } from "./components/PostList.js";
 import { renderPostDetail } from "./components/PostDetail.js";
 import { renderCategoryFilter } from "./components/CategoryFilter.js";
 import { createEl } from "./dom.js";
+import { renderPostForm } from "./components/PostForm.js";
 
 export const router = (data) => {
   const POST_PREFIX = "#/posts/";
@@ -15,10 +16,19 @@ export const router = (data) => {
     renderPostDetail(data, id);
     return;
   }
+  if (hash === "#/write") {
+    renderPostForm();
+    return;
+  }
   // 아니면 포스트 목록 가져오기
   const $filterArea = createEl("div", "filter-area");
   const $listArea = createEl("div", "list-area");
-  $app.append($filterArea, $listArea);
+  const $addPost = createEl("button", "add-post");
+  $addPost.setAttribute("aria-label", "글 작성");
+  $addPost.addEventListener("click", () => {
+    location.hash = "#/write";
+  });
+  $app.append($filterArea, $listArea, $addPost);
   renderCategoryFilter();
   renderPosts();
 };

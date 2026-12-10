@@ -7,6 +7,11 @@
 body {
   margin: 0;
 }
+
+button:hover {
+  cursor: pointer;
+}
+
 .post-list {
   list-style: none;
   max-width: 430px;
@@ -15,6 +20,10 @@ body {
 }
 .post {
   margin-bottom: 32px;
+}
+
+.post:hover {
+  cursor: pointer;
 }
 
 .post-images {
@@ -170,4 +179,48 @@ body {
 }
 .category.active .category-name {
   border-bottom-color: #6a49b8;
+}
+
+.add-post {
+  position: fixed;
+  /* 화면 오른쪽 아래에 고정. PC에서는 430px 본문 영역의 오른쪽 끝에 맞춤 */
+  right: max(20px, calc((100vw - 430px) / 2 + 20px));
+  bottom: 20px;
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #6a49b8;
+  box-shadow: 0 4px 12px rgba(74, 47, 153, 0.35);
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+/* + 모양: 가로 막대(::before)와 세로 막대(::after)를 가운데에 겹침 */
+.add-post::before,
+.add-post::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #ffffff;
+  transform: translate(-50%, -50%);
+}
+.add-post::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.add-post:hover {
+  background-color: #4a2f99;
+}
+.add-post:active {
+  transform: scale(0.95);
+}
+.add-post:focus-visible {
+  outline: 3px solid #b9a5ee;
+  outline-offset: 3px;
 }
