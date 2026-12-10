@@ -1,4 +1,5 @@
 import { createEl } from "../dom.js";
+import { state } from "../state.js";
 
 // 글 작성 화면(#/write)을 그리는 함수
 // 위에서부터: ← 목록 / 새 글 / 이미지 / 카테고리 / 제목 / 본문 / 저장
@@ -48,6 +49,37 @@ export const renderPostForm = () => {
       </div>
       <div class="select-category-body"></div>`;
     $app.append($postFormBackground, $selectCategoryModal);
+
+    // 모달 body에 그룹, 카테고리 그리기
+    const $modalBody = $selectCategoryModal.querySelector(
+      ".select-category-body",
+    );
+    const categories = state.data.categories;
+    const groups = categories.filter((category) => !category.parentId);
+
+    groups.forEach((group) => {
+      const $groupName = createEl("div", "select-category-group", group.name);
+      $modalBody.append($groupName);
+
+      // 이 그룹(group)에 속한 카테고리만 거르기
+      const groupCategories = categories.filter(
+        (category) => category.parentId === group.id,
+      );
+
+      // 그룹의 카테고리들을 담을 상자 (들여쓰기·세로선용)
+      const $categoryList = createEl("div", "select-category-list");
+      $modalBody.append($categoryList);
+
+      // 거른 카테고리 이름을 그룹 이름 아래에 붙이기
+      groupCategories.forEach((category) => {
+        const $category = createEl("button", "select-category-item");
+        const $dot = createEl("span", "select-category-dot");
+        $dot.style.background = category.color;
+        const $name = createEl("span", "select-category-name", category.name);
+        $category.append($dot, $name);
+        $categoryList.append($category);
+      });
+    });
 
     // 3. 닫기 함수
     const closeModal = () => {

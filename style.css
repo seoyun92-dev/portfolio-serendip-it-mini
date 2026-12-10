@@ -412,3 +412,61 @@ button:hover {
   overflow-y: auto;
   padding: 0 20px 16px;
 }
+
+/* 선택 창 안: 그룹 이름 */
+.select-category-group {
+  margin-top: 18px;
+  font-size: 18px;
+  color: #2b2440;
+}
+
+/* 그룹의 카테고리 상자: 그룹 이름보다 들여쓰고, 왼쪽에 연보라 세로선 */
+.select-category-list {
+  position: relative;
+  margin: 4px 0 0 11px;
+  padding-left: 20px;
+}
+.select-category-list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+  background: #dcd2f0;
+}
+
+/* 카테고리 버튼: 한 줄 전체를 누를 수 있는 48px 칸 */
+.select-category-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #2b2440;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.select-category-item:hover {
+  background: #f7f4fd;
+}
+/* 고른 카테고리 (3단계에서 JS로 active를 붙일 때 쓰임) */
+.select-category-item.active {
+  background: #ece5fa;
+}
+
+/* 색 점: 버튼 밖 왼쪽, 세로선 위에 올라가도록 위치를 직접 지정 */
+.select-category-dot {
+  position: absolute;
+  left: -22px;
+  top: 21px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
