@@ -32,6 +32,9 @@ export const renderPostForm = () => {
   $postFormTitleInput.id = "post-form-title-input";
   $postFormTitleInput.placeholder = "제목을 입력하세요.";
   const $postFormTitleError = createEl("p", "post-form-error");
+  $postFormTitleInput.addEventListener("input", () => {
+    $postFormTitleError.textContent = "";
+  });
   $postFormTitleArea.append(
     $postFormTitleLabel,
     $postFormTitleInput,
@@ -46,6 +49,9 @@ export const renderPostForm = () => {
   $postFormContentInput.id = "post-form-content-input";
   $postFormContentInput.placeholder = "내용을 입력하세요.";
   const $postFormContentError = createEl("p", "post-form-error");
+  $postFormContentInput.addEventListener("input", () => {
+    $postFormContentError.textContent = "";
+  });
   $postFormContentArea.append(
     $postFormContentLabel,
     $postFormContentInput,
