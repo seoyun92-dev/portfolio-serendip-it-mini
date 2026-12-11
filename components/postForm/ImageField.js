@@ -16,6 +16,8 @@ export const createImageField = () => {
   // 사진을 고르면: 남은 칸만큼만 배열에 넣고 → 다시 그리기
   // (input은 한 번만 만들기 때문에 이벤트도 renderImages 밖에서 한 번만 검)
   $postFormImagesInput.addEventListener("change", async () => {
+    // 에러메시지 초기화
+    $postFormImagesError.textContent = "";
     // files는 진짜 배열이 아니라서 스프레드로 배열로 바꿈
     const files = [...$postFormImagesInput.files];
     // 남은 칸 수. 추가 버튼은 3장 미만일 때만 보이지만,
@@ -26,7 +28,10 @@ export const createImageField = () => {
     for (const file of files.slice(0, left)) {
       let src = "";
       if (file.type === "image/gif") {
-        if (file.size > MAX_GIF_SIZE) continue;
+        if (file.size > MAX_GIF_SIZE) {
+          $postFormImagesError.textContent = "GIF는 1MB까지 올릴 수 있어요.";
+          continue;
+        }
         src = await readAsDataURL(file);
       } else {
         src = await resizeImage(file);
@@ -45,6 +50,8 @@ export const createImageField = () => {
     "post-form-images-hint",
     "첫 번째 사진이 목록의 대표 이미지가 돼요",
   );
+
+  const $postFormImagesError = createEl("p", "post-form-images-error");
 
   const renderImages = () => {
     // 사진줄 초기화(비우기)
@@ -105,6 +112,7 @@ export const createImageField = () => {
   $postFormImagesArea.append(
     $postFormImagesLabel,
     $postFormImages,
+    $postFormImagesError,
     $postFormImagesHint,
   );
   return { $el: $postFormImagesArea, getValue: () => selectedImages };
