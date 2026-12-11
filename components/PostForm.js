@@ -62,7 +62,11 @@ export const renderPostForm = () => {
 
   // 포스트 저장 버튼 영역
   const $postFormSave = createEl("button", "post-form-save", "저장");
+  // 저장 실패(용량 초과) 문구: 저장 버튼 바로 아래
+  const $postFormSaveError = createEl("p", "post-form-error");
   $postFormSave.addEventListener("click", () => {
+    // 다시 눌렀을 때 이전 실패 문구가 남지 않도록 먼저 비움
+    $postFormSaveError.textContent = "";
     let isValid = true;
     if (imageField.getValue().length === 0) {
       imageField.setError("사진을 1장 이상 올려주세요.");
@@ -96,7 +100,16 @@ export const renderPostForm = () => {
       createdAt: formatDate(),
     };
 
-    savePosts(post);
+    // localStorage가 꽉 차면 setItem이 에러를 던짐
+    // → 저장에 성공했을 때만 state에 넣고 목록으로 이동
+    try {
+      savePosts(post);
+    } catch (error) {
+      console.error(error);
+      $postFormSaveError.textContent =
+        "저장 공간이 부족해요. 사진 수를 줄여 주세요.";
+      return;
+    }
     state.data.posts.unshift(post);
     location.hash = "#/";
   });
@@ -109,6 +122,7 @@ export const renderPostForm = () => {
     $postFormTitleArea,
     $postFormContentArea,
     $postFormSave,
+    $postFormSaveError,
   );
   $app.append($postForm);
 };

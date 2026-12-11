@@ -539,3 +539,58 @@ button:hover {
   height: 6px;
   border-radius: 50%;
 }
+
+.loading-spinner {
+  margin: 0 auto;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #dcd2f0; /* 연보라 테두리 (전체) */
+  border-top-color: #6a49b8; /* 위쪽만 진한 보라 */
+  border-radius: 50%; /* 동그라미 */
+  animation: spin 0.8s linear infinite; /* spin을 0.8초마다 끝없이 반복 */
+}
+
+/* spin이라는 움직임: 0도에서 시작해서 한 바퀴(360도)까지 돌기 */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-container,
+.loading-error-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #61577f;
+  font-size: 14px;
+}
+
+.loading-error-text,
+.loading-error-hint {
+  margin: 4px auto;
+}
+
+.loading-error-container {
+  text-align: center;
+}
+
+.loading-error-text {
+  color: #c43d3d;
+}
+
+.loading-error-hint {
+  font-size: 13px;
+  color: #9a92b5;
+}
+
+.loading-error-retry {
+  margin-top: 8px;
+  font-size: 14px;
+  border: 1px solid #6a49b8;
+  background-color: white;
+  border-radius: 10px;
+  color: #6a49b8;
+  padding: 6px 18px;
+}
