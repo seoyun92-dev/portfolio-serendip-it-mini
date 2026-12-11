@@ -26,32 +26,58 @@ export const renderPostForm = () => {
 
   // 포스트 제목 영역: 라벨 + 입력칸(input)
   const $postFormTitleArea = createEl("div", "post-form-title-area");
-  const $postFormTitleLabel = createEl(
-    "label",
-    "post-form-label",
-    "제목",
-  );
+  const $postFormTitleLabel = createEl("label", "post-form-label", "제목");
   $postFormTitleLabel.htmlFor = "post-form-title-input";
   const $postFormTitleInput = createEl("input", "post-form-title-input");
   $postFormTitleInput.id = "post-form-title-input";
   $postFormTitleInput.placeholder = "제목을 입력하세요.";
-  $postFormTitleArea.append($postFormTitleLabel, $postFormTitleInput);
+  const $postFormTitleError = createEl("p", "post-form-error");
+  $postFormTitleArea.append(
+    $postFormTitleLabel,
+    $postFormTitleInput,
+    $postFormTitleError,
+  );
 
   // 포스트 본문 영역: 라벨 + 입력칸(textarea)
   const $postFormContentArea = createEl("div", "post-form-content-area");
-  const $postFormContentLabel = createEl(
-    "label",
-    "post-form-label",
-    "본문",
-  );
+  const $postFormContentLabel = createEl("label", "post-form-label", "본문");
   $postFormContentLabel.htmlFor = "post-form-content-input";
   const $postFormContentInput = createEl("textarea", "post-form-content-input");
   $postFormContentInput.id = "post-form-content-input";
   $postFormContentInput.placeholder = "내용을 입력하세요.";
-  $postFormContentArea.append($postFormContentLabel, $postFormContentInput);
+  const $postFormContentError = createEl("p", "post-form-error");
+  $postFormContentArea.append(
+    $postFormContentLabel,
+    $postFormContentInput,
+    $postFormContentError,
+  );
 
   // 포스트 저장 버튼 영역
   const $postFormSave = createEl("button", "post-form-save", "저장");
+  $postFormSave.addEventListener("click", () => {
+    let isValid = true;
+    if (imageField.getValue().length === 0) {
+      imageField.setError("사진을 1장 이상 올려주세요.");
+      isValid = false;
+    }
+
+    if (categoryField.getValue() === null) {
+      categoryField.setError("카테고리를 선택해주세요.");
+      isValid = false;
+    }
+
+    if ($postFormTitleInput.value.trim() === "") {
+      $postFormTitleError.textContent = "제목을 입력해주세요.";
+      isValid = false;
+    }
+
+    if ($postFormContentInput.value.trim() === "") {
+      $postFormContentError.textContent = "본문을 입력해주세요.";
+      isValid = false;
+    }
+
+    if (!isValid) return;
+  });
 
   // 영역들을 화면 순서대로 폼에 넣고, 폼을 $app에 붙임
   $postForm.append(
