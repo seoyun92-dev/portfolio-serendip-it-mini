@@ -1,5 +1,6 @@
 import { createEl } from "../dom.js";
-import { createCategoryField } from "./PostForm/CategoryField.js";
+import { createCategoryField } from "./postForm/CategoryField.js";
+import { createImageField } from "./postForm/ImageField.js";
 
 // 글 작성 화면(#/write)을 그리는 함수
 // 위에서부터: ← 목록 / 새 글 / 이미지 / 카테고리 / 제목 / 본문 / 저장
@@ -18,7 +19,7 @@ export const renderPostForm = () => {
   const $formTitle = createEl("h2", "form-title", "새 글");
 
   // 포스트 이미지 영역
-  const $postFormImages = createEl("div", "post-form-images", "이미지");
+  const imageField = createImageField();
 
   // 포스트 카테고리 영역
   const categoryField = createCategoryField();
@@ -55,7 +56,7 @@ export const renderPostForm = () => {
   // 영역들을 화면 순서대로 폼에 넣고, 폼을 $app에 붙임
   $postForm.append(
     $formTitle,
-    $postFormImages,
+    imageField.$el,
     categoryField.$el,
     $postFormTitleArea,
     $postFormContentArea,
