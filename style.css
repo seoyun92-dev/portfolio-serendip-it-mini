@@ -386,6 +386,17 @@ button:hover {
   font-size: 13px;
 }
 
+/* 에러 문구: 사진 줄 바로 아래 빨간 글자. 비어 있을 때는 자리 차지 안 함 */
+.post-form-images-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: #c43d3d;
+}
+.post-form-images-error:empty {
+  display: none;
+}
+
 /* 안내 문구: 라벨보다 작고 연하게 */
 .post-form-images-hint {
   margin: 8px 0 0;
