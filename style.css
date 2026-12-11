@@ -247,8 +247,7 @@ button:hover {
 .post-form-categories-label,
 .post-form-title-label,
 .post-form-content-label,
-.post-form-images-label,
-.post-form-images-hint {
+.post-form-images-label {
   display: block;
   margin: 0 0 8px;
   font-size: 14px;
@@ -323,18 +322,76 @@ button:hover {
   transform: rotate(-45deg);
 }
 
+/* 이미지: 줄을 3칸으로 똑같이 나눔 (최대 3장이라 빈자리 없이 꽉 참) */
 .post-form-images {
-  height: 100px;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
+/* 사진 칸: 안의 대표 표시와 ✕ 버튼이 이 상자를 기준으로 자리를 잡도록 relative */
+/* 너비는 grid 한 칸만큼, 높이는 aspect-ratio로 너비와 같게 (정사각형) */
+.post-form-image-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+/* 사진: 칸을 꽉 채우고 1:1로 잘라 보여 줌. img 아래 작은 틈을 없애려고 block */
 .post-form-image {
-  width: 100px;
-  height: 100px;
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 10px;
   object-fit: cover;
+}
+
+/* 대표 표시: 사진 왼쪽 아래에 띄움 */
+.post-form-image-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #6a49b8;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* ✕ 버튼: 사진 오른쪽 위 동그라미. 어떤 사진 위에서도 보이게 반투명 검정 */
+.post-form-image-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(23, 21, 42, 0.6);
+  color: #ffffff;
+  font-size: 12px;
+}
+
+/* 사진 추가 칸: 사진 칸과 같은 크기(grid 한 칸, 정사각형), 점선 */
+.post-form-image-add {
+  aspect-ratio: 1 / 1;
+  border: 1px dashed #6a49b8;
+  border-radius: 10px;
+  background: #f7f4fd;
+  color: #6a49b8;
+  font-size: 13px;
+}
+
+/* 안내 문구: 라벨보다 작고 연하게 */
+.post-form-images-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: #9a92b5;
 }
 
 /* 본문: 여러 줄이라 높이를 넉넉하게 (textarea일 때 크기 조절 손잡이는 숨김) */
