@@ -1,10 +1,7 @@
 import { createEl } from "../../dom.js";
 
 export const createImageField = () => {
-  let selectedImages = [
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFxeuOHOKNA4m3LWBD-V1wnH6v0Gvd8Pxc4LKwdtyD9w&s=10",
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLZdtK0lN1hgcOGMx4CvyF7-I4ulOzflR5HA_JqzOieQ&s=10",
-  ]; // 고른 사진 (최대 3장, 0번이 대표)
+  let selectedImages = []; // 고른 사진 (최대 3장, 0번이 대표)
 
   const $postFormImagesArea = createEl("div", "post-form-images-area");
   const $postFormImagesLabel = createEl("p", "post-form-images-label");
@@ -15,6 +12,23 @@ export const createImageField = () => {
   $postFormImagesInput.accept = "image/*";
   $postFormImagesInput.multiple = true;
   $postFormImagesInput.hidden = true;
+  // 사진을 고르면: 남은 칸만큼만 배열에 넣고 → 다시 그리기
+  // (input은 한 번만 만들기 때문에 이벤트도 renderImages 밖에서 한 번만 검)
+  $postFormImagesInput.addEventListener("change", () => {
+    // files는 진짜 배열이 아니라서 스프레드로 배열로 바꿈
+    const files = [...$postFormImagesInput.files];
+    // 남은 칸 수. 추가 버튼은 3장 미만일 때만 보이지만,
+    // 파일 창에서는 여러 장을 한 번에 고를 수 있어서 3장을 넘을 수 있음
+    // 예) 2장 있을 때 3장 고르기 → left = 1 → 앞의 1장만 넣음
+    const left = 3 - selectedImages.length;
+    files
+      .slice(0, left) // 고른 게 left보다 적으면 있는 만큼만
+      .forEach((file) => selectedImages.push(URL.createObjectURL(file))); // 미리보기용 임시 주소
+    // 같은 사진을 지웠다가 다시 골라도 change가 실행되도록 비움
+    $postFormImagesInput.value = "";
+    renderImages();
+  });
+
   $postFormImagesArea.append($postFormImagesInput);
 
   const $postFormImagesHint = createEl(
@@ -44,6 +58,9 @@ export const createImageField = () => {
         "post-form-image-add",
         "사진 추가",
       );
+      $postFormImageAdd.addEventListener("click", () => {
+        $postFormImagesInput.click();
+      });
       $postFormImages.append($postFormImageAdd);
     }
   };
