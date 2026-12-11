@@ -16,7 +16,7 @@ export const renderPostForm = () => {
 
   // 작성 폼 전체를 담는 상자 (영역들은 맨 아래에서 순서대로 넣음)
   const $postForm = createEl("div", "post-form");
-  const $formTitle = createEl("h2", "form-title", "새 글");
+  const $postFormHeading = createEl("h2", "post-form-heading", "새 글");
 
   // 포스트 이미지 영역
   const imageField = createImageField();
@@ -26,36 +26,68 @@ export const renderPostForm = () => {
 
   // 포스트 제목 영역: 라벨 + 입력칸(input)
   const $postFormTitleArea = createEl("div", "post-form-title-area");
-  const $postFormTitleLabel = createEl(
-    "label",
-    "post-form-title-label",
-    "제목",
+  const $postFormTitleLabel = createEl("label", "post-form-label", "제목");
+  $postFormTitleLabel.htmlFor = "post-form-title-input";
+  const $postFormTitleInput = createEl("input", "post-form-title-input");
+  $postFormTitleInput.id = "post-form-title-input";
+  $postFormTitleInput.placeholder = "제목을 입력하세요.";
+  const $postFormTitleError = createEl("p", "post-form-error");
+  $postFormTitleInput.addEventListener("input", () => {
+    $postFormTitleError.textContent = "";
+  });
+  $postFormTitleArea.append(
+    $postFormTitleLabel,
+    $postFormTitleInput,
+    $postFormTitleError,
   );
-  $postFormTitleLabel.htmlFor = "post-form-title";
-  const $postFormTitle = createEl("input", "post-form-title");
-  $postFormTitle.id = "post-form-title";
-  $postFormTitle.placeholder = "제목을 입력하세요.";
-  $postFormTitleArea.append($postFormTitleLabel, $postFormTitle);
 
   // 포스트 본문 영역: 라벨 + 입력칸(textarea)
   const $postFormContentArea = createEl("div", "post-form-content-area");
-  const $postFormContentLabel = createEl(
-    "label",
-    "post-form-content-label",
-    "본문",
+  const $postFormContentLabel = createEl("label", "post-form-label", "본문");
+  $postFormContentLabel.htmlFor = "post-form-content-input";
+  const $postFormContentInput = createEl("textarea", "post-form-content-input");
+  $postFormContentInput.id = "post-form-content-input";
+  $postFormContentInput.placeholder = "내용을 입력하세요.";
+  const $postFormContentError = createEl("p", "post-form-error");
+  $postFormContentInput.addEventListener("input", () => {
+    $postFormContentError.textContent = "";
+  });
+  $postFormContentArea.append(
+    $postFormContentLabel,
+    $postFormContentInput,
+    $postFormContentError,
   );
-  $postFormContentLabel.htmlFor = "post-form-content";
-  const $postFormContent = createEl("textarea", "post-form-content");
-  $postFormContent.id = "post-form-content";
-  $postFormContent.placeholder = "내용을 입력하세요.";
-  $postFormContentArea.append($postFormContentLabel, $postFormContent);
 
   // 포스트 저장 버튼 영역
   const $postFormSave = createEl("button", "post-form-save", "저장");
+  $postFormSave.addEventListener("click", () => {
+    let isValid = true;
+    if (imageField.getValue().length === 0) {
+      imageField.setError("사진을 1장 이상 올려주세요.");
+      isValid = false;
+    }
+
+    if (categoryField.getValue() === null) {
+      categoryField.setError("카테고리를 선택해주세요.");
+      isValid = false;
+    }
+
+    if ($postFormTitleInput.value.trim() === "") {
+      $postFormTitleError.textContent = "제목을 입력해주세요.";
+      isValid = false;
+    }
+
+    if ($postFormContentInput.value.trim() === "") {
+      $postFormContentError.textContent = "본문을 입력해주세요.";
+      isValid = false;
+    }
+
+    if (!isValid) return;
+  });
 
   // 영역들을 화면 순서대로 폼에 넣고, 폼을 $app에 붙임
   $postForm.append(
-    $formTitle,
+    $postFormHeading,
     imageField.$el,
     categoryField.$el,
     $postFormTitleArea,
