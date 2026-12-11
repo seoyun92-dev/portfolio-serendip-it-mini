@@ -45,10 +45,36 @@ export const createImageField = () => {
     $postFormImagesLabel.textContent = `이미지 ${selectedImages.length}/3`;
 
     // 사진 그리기
-    selectedImages.forEach((url) => {
+    selectedImages.forEach((url, idx) => {
+      const $postFormImageItem = createEl("div", "post-form-image-item");
       const $postFormImage = createEl("img", "post-form-image");
       $postFormImage.src = url;
-      $postFormImages.append($postFormImage);
+
+      // 삭제 버튼 표시
+      const $postFormImageRemove = createEl(
+        "button",
+        "post-form-image-remove",
+        "✕",
+      );
+      $postFormImageRemove.setAttribute("aria-label", "사진 삭제");
+      $postFormImageRemove.addEventListener("click", () => {
+        selectedImages = selectedImages.filter((_, i) => i !== idx);
+        renderImages();
+      });
+
+      $postFormImageItem.append($postFormImage, $postFormImageRemove);
+
+      // 첫번째 사진 대표사진 표시
+      if (idx === 0) {
+        const $postFormImageBadge = createEl(
+          "span",
+          "post-form-image-badge",
+          "대표",
+        );
+        $postFormImageItem.append($postFormImageBadge);
+      }
+
+      $postFormImages.append($postFormImageItem);
     });
 
     // 사진이 3장보다 적으면 "사진 추가" 칸 붙이기
