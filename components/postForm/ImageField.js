@@ -1,5 +1,5 @@
 import { createEl } from "../../dom.js";
-import { resizeImage } from "../../utils/image.js";
+import { resizeImage, readAsDataURL, MAX_GIF_SIZE } from "../../utils/image.js";
 
 export const createImageField = () => {
   let selectedImages = []; // 고른 사진 (최대 3장, 0번이 대표)
@@ -24,7 +24,13 @@ export const createImageField = () => {
     const left = 3 - selectedImages.length;
     // 고른 게 left보다 적으면 있는 만큼만
     for (const file of files.slice(0, left)) {
-      const src = await resizeImage(file);
+      let src = "";
+      if (file.type === "image/gif") {
+        if (file.size > MAX_GIF_SIZE) continue;
+        src = await readAsDataURL(file);
+      } else {
+        src = await resizeImage(file);
+      }
       selectedImages.push(src);
     }
     // 같은 사진을 지웠다가 다시 골라도 change가 실행되도록 비움
