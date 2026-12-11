@@ -14,7 +14,7 @@ export const createCategoryField = () => {
   $postFormCategoriesLabel.htmlFor = "post-form-categories";
   const $postFormCategories = createEl("button", "post-form-categories");
   $postFormCategories.id = "post-form-categories";
-  const $postFormCategoriesError = createEl("p", "post-form-categories-error");
+  const $postFormCategoriesError = createEl("p", "post-form-error");
   $postFormCategoriesArea.append(
     $postFormCategoriesLabel,
     $postFormCategories,

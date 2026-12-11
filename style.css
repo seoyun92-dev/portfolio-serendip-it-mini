@@ -386,16 +386,14 @@ button:hover {
   font-size: 13px;
 }
 
-/* 에러 문구: 사진 줄 바로 아래 빨간 글자. 비어 있을 때는 자리 차지 안 함 */
-.post-form-images-error,
-.post-form-categories-error {
+/* 에러 문구: 각 칸 바로 아래 빨간 글자. 비어 있을 때는 자리 차지 안 함 */
+.post-form-error {
   margin: 8px 0 0;
   font-size: 13px;
   line-height: 18px;
   color: #c43d3d;
 }
-.post-form-images-error:empty,
-.post-form-categories-error:empty {
+.post-form-error:empty {
   display: none;
 }
 

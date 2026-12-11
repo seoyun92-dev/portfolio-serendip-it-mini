@@ -51,7 +51,7 @@ export const createImageField = () => {
     "첫 번째 사진이 목록의 대표 이미지가 돼요",
   );
 
-  const $postFormImagesError = createEl("p", "post-form-images-error");
+  const $postFormImagesError = createEl("p", "post-form-error");
 
   const renderImages = () => {
     // 사진줄 초기화(비우기)
