@@ -557,11 +557,40 @@ button:hover {
   }
 }
 
-.loading-container {
+.loading-container,
+.loading-error-container {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: #61577f;
   font-size: 14px;
+}
+
+.loading-error-text,
+.loading-error-hint {
+  margin: 4px auto;
+}
+
+.loading-error-container {
+  text-align: center;
+}
+
+.loading-error-text {
+  color: #c43d3d;
+}
+
+.loading-error-hint {
+  font-size: 13px;
+  color: #9a92b5;
+}
+
+.loading-error-retry {
+  margin-top: 8px;
+  font-size: 14px;
+  border: 1px solid #6a49b8;
+  background-color: white;
+  border-radius: 10px;
+  color: #6a49b8;
+  padding: 6px 18px;
 }
