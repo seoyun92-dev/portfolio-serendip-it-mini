@@ -1,6 +1,8 @@
 import { createEl } from "../dom.js";
+import { savePosts } from "../utils/storage.js";
 import { createCategoryField } from "./postForm/CategoryField.js";
 import { createImageField } from "./postForm/ImageField.js";
+import { state } from "../state.js";
 
 // 글 작성 화면(#/write)을 그리는 함수
 // 위에서부터: ← 목록 / 새 글 / 이미지 / 카테고리 / 제목 / 본문 / 저장
@@ -83,6 +85,20 @@ export const renderPostForm = () => {
     }
 
     if (!isValid) return;
+
+    const maxId = Math.max(...state.data.posts.map((post) => post.id));
+    const post = {
+      id: maxId + 1,
+      categoryId: categoryField.getValue(),
+      title: $postFormTitleInput.value.trim(),
+      content: $postFormContentInput.value.trim(),
+      images: imageField.getValue(),
+      createdAt: formatDate(),
+    };
+
+    savePosts(post);
+    state.data.posts.unshift(post);
+    location.hash = "#/";
   });
 
   // 영역들을 화면 순서대로 폼에 넣고, 폼을 $app에 붙임
@@ -95,4 +111,12 @@ export const renderPostForm = () => {
     $postFormSave,
   );
   $app.append($postForm);
+};
+
+const formatDate = () => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 };
