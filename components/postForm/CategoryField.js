@@ -14,7 +14,12 @@ export const createCategoryField = () => {
   $postFormCategoriesLabel.htmlFor = "post-form-categories";
   const $postFormCategories = createEl("button", "post-form-categories");
   $postFormCategories.id = "post-form-categories";
-  $postFormCategoriesArea.append($postFormCategoriesLabel, $postFormCategories);
+  const $postFormCategoriesError = createEl("p", "post-form-categories-error");
+  $postFormCategoriesArea.append(
+    $postFormCategoriesLabel,
+    $postFormCategories,
+    $postFormCategoriesError,
+  );
 
   let selectedCategoryId = null;
 
@@ -76,6 +81,7 @@ export const createCategoryField = () => {
         $category.addEventListener("click", () => {
           selectedCategoryId = category.id;
           $postFormCategories.textContent = `${group.name} > ${category.name}`;
+          $postFormCategoriesError.textContent = "";
           closeModal();
         });
       });
@@ -90,5 +96,6 @@ export const createCategoryField = () => {
   return {
     $el: $postFormCategoriesArea,
     getValue: () => selectedCategoryId,
+    setError: (message) => ($postFormCategoriesError.textContent = message),
   };
 };

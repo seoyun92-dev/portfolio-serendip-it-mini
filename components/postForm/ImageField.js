@@ -115,5 +115,9 @@ export const createImageField = () => {
     $postFormImagesError,
     $postFormImagesHint,
   );
-  return { $el: $postFormImagesArea, getValue: () => selectedImages };
+  return {
+    $el: $postFormImagesArea,
+    getValue: () => selectedImages,
+    setError: (message) => ($postFormImagesError.textContent = message),
+  };
 };
