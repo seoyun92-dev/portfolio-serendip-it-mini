@@ -9,98 +9,155 @@
     {
       "id": 2,
       "parentId": 1,
-      "name": "Spring Boot",
-      "color": "#86D9B5"
+      "name": "JavaScript",
+      "color": "#FFB38A"
     },
     {
       "id": 3,
       "parentId": 1,
-      "name": "React · Next.js",
+      "name": "CSS",
       "color": "#7DB8F5"
     },
     {
       "id": 4,
-      "parentId": null,
-      "name": "인프라",
-      "color": "#5CC6E8"
+      "parentId": 1,
+      "name": "Git",
+      "color": "#86D9B5"
     },
     {
       "id": 5,
-      "parentId": 4,
-      "name": "홈서버",
-      "color": "#FFB38A"
+      "parentId": null,
+      "name": "프로젝트",
+      "color": "#5CC6E8"
     },
     {
       "id": 6,
-      "parentId": 4,
-      "name": "도메인 · DNS",
+      "parentId": 5,
+      "name": "learning-log",
       "color": "#F2A7D0"
     },
     {
       "id": 7,
-      "parentId": null,
-      "name": "기록",
-      "color": "#F59CBC"
+      "parentId": 5,
+      "name": "블로그 SPA",
+      "color": "#C4B5FD"
     },
     {
       "id": 8,
-      "parentId": 7,
-      "name": "회고",
-      "color": "#C4B5FD"
+      "parentId": null,
+      "name": "알고리즘",
+      "color": "#F59CBC"
+    },
+    {
+      "id": 9,
+      "parentId": 8,
+      "name": "프로그래머스",
+      "color": "#F59CBC"
     }
   ],
   "posts": [
     {
       "id": 1,
-      "categoryId": 2,
-      "title": "관리자 로그인은 세션 쿠키로",
-      "content": "글을 쓰는 사람이 한 명뿐인 서비스라면 인증은 단순하게 시작할 수 있다.\n\n세션 쿠키에 HttpOnly를 붙이면 스크립트에서 값을 읽을 수 없다.\n\n로그인에 성공하면 서버는 세션을 만들고, 브라우저에는 그 세션을 가리키는 식별자만 쿠키로 보낸다. 다음 요청부터는 브라우저가 쿠키를 알아서 함께 보내 준다.\n\nHttpOnly만으로 모든 것이 막히는 것은 아니다. HTTPS에서만 보내도록 Secure를 붙이고, 다른 사이트에서 보낸 요청을 줄이도록 SameSite도 함께 설정한다.\n\n처음에는 계정 하나로 시작하고, 필요한 것이 생기면 그때 늘리기로 했다.",
+      "categoryId": 4,
+      "title": "Git 브랜치부터 PR 머지까지",
+      "content": "기능 하나를 브랜치로 만들고 커밋을 나눠 PR을 올려 머지하는 흐름을 VS Code 소스 제어 탭으로 한 바퀴 돌려 봤다.\n\n상태 표시줄의 main을 눌러 새 브랜치를 만들면 바로 전환된다.\n\n커밋은 한 번에 크게 하지 않고 의미 단위로 쪼갰다. feat:, style:처럼 종류를 앞에 붙였다.\n\n푸시한 뒤 GitHub에서 PR을 열 때는 base가 main인지, compare가 작업 브랜치인지 확인한다.\n\n이미 머지한 브랜치에 계속 커밋하면 PR이 지저분해지므로 다음 기능은 새 브랜치에서 시작한다.",
       "images": [
-        "images/post1-1.png",
-        "images/post1-2.png"
-      ],
-      "createdAt": "2026-11-28"
-    },
-    {
-      "id": 2,
-      "categoryId": 3,
-      "title": "해시 라우터로 화면 바꾸기",
-      "content": "주소의 # 뒤가 바뀌어도 브라우저는 서버에 새로 요청하지 않는다.\n\nhashchange 이벤트를 받아 화면만 다시 그리면 간단한 SPA가 된다.\n\n라우터가 하는 일은 단순하다. 지금 주소를 읽고, 어떤 화면을 보여 줄지 고르고, 이전 화면을 비운 뒤 새로 그린다.\n\n주소가 바뀌는 방식이라 뒤로 가기와 앞으로 가기도 그대로 동작한다. 링크를 복사해 두면 같은 글을 다시 열 수 있다.\n\n단점은 주소에 # 기호가 남는다는 것이다. 연습용 프로젝트에서는 서버 설정 없이 배포할 수 있다는 장점이 더 크다.",
-      "images": [
-        "images/post2-1.png"
-      ],
-      "createdAt": "2026-11-30"
-    },
-    {
-      "id": 3,
-      "categoryId": 5,
-      "title": "홈서버에 도커로 올리기",
-      "content": "컨테이너로 올리면 실행 환경을 파일로 남길 수 있다.\n\n터널을 쓰면 포트를 열지 않고도 서비스를 공개할 수 있다.\n\n설정을 파일로 적어 두면 서버를 새로 꾸며야 할 때 같은 환경을 다시 만들기 쉽다.\n\n컨테이너가 여러 개면 Docker Compose로 한 번에 올리고 내린다. 어떤 서비스가 어떤 포트를 쓰는지도 한 파일에서 볼 수 있다.\n\n데이터는 컨테이너를 지워도 남아야 하므로 볼륨에 따로 저장한다. 백업할 대상도 이 볼륨이다.",
-      "images": [
-        "images/post3-1.png",
-        "images/post3-2.gif"
+        "images/post1-1.gif"
       ],
       "createdAt": "2026-12-02"
     },
     {
+      "id": 2,
+      "categoryId": 9,
+      "title": "[프로그래머스] K번째수",
+      "content": "배열을 자르고 정렬해 k번째 수를 찾는 문제다.\n\n원본 배열을 그대로 두는 것은 slice이고, 바꾸는 것은 splice다. 명령을 여러 번 처리해야 하니 slice를 써야 한다.\n\nsort()에 비교 함수를 넘기지 않으면 숫자도 문자열 순서로 정렬된다.\n\n처음에는 for문으로 풀고, 구조분해 할당과 map으로 다시 정리했다.",
+      "images": [
+        "images/post2-1.png",
+        "images/post2-2.gif"
+      ],
+      "createdAt": "2026-12-03"
+    },
+    {
+      "id": 3,
+      "categoryId": 2,
+      "title": "화살표 함수의 return과 괄호",
+      "content": "에러는 나지 않는데 정렬만 되지 않았다. 중괄호를 열고 return을 빠뜨린 것이 원인이었다.\n\n괄호 없이 쓰면 화살표 뒤의 값이 자동으로 반환된다.\n\n중괄호 { }는 함수 본문이라서 값을 돌려주려면 return을 직접 써야 한다. 안 쓰면 undefined가 반환된다.\n\n소괄호 ( )는 값을 하나로 묶는 것이라 자동 반환이 그대로다. 객체를 바로 반환할 때 필요하다.",
+      "images": [
+        "images/post3-1.gif"
+      ],
+      "createdAt": "2026-12-03"
+    },
+    {
       "id": 4,
       "categoryId": 6,
-      "title": "도메인과 DNS 레코드 정리",
-      "content": "A 레코드는 이름을 IP 주소로, CNAME 레코드는 이름을 다른 이름으로 연결한다.\n\n서버의 IP 주소가 바뀔 수 있다면 A 레코드를 쓸 때 주소를 계속 고쳐 줘야 한다.\n\nCNAME은 가리키는 이름의 주소가 바뀌어도 따라가기 때문에 외부 서비스를 연결할 때 자주 쓴다.\n\n설정을 바꾼 뒤 바로 반영되지 않는 것처럼 보이면 TTL 시간 동안 이전 값이 남아 있는지 확인한다.",
+      "title": "분류 필터와 학습 시간 합계",
+      "content": "학습 기록 앱에 분류 칩과 오늘·이번 주·분류별 합계를 붙였다.\n\n가장 어려웠던 것은 코드를 어디에 둘지였다. 칩을 앱이 열릴 때 한 번만 그렸더니 새로고침해야 새 분류가 보였다.\n\n그리는 코드를 render()로 옮기고, 비우기와 다시 그리기를 항상 같이 실행되는 자리에 두었다.\n\n합계 함수에 넘기는 배열만 바꾸면 오늘, 이번 주, 분류별 합계에 모두 쓸 수 있다.",
       "images": [
-        "images/post4-1.png"
+        "images/post4-1.gif"
       ],
       "createdAt": "2026-12-04"
     },
     {
       "id": 5,
-      "categoryId": 8,
-      "title": "작게 만들고 끝까지 가 보기",
-      "content": "처음부터 크게 만들기보다 작은 범위를 정해 끝까지 만들어 보기로 했다.\n\n필요한 것은 만들면서 늘린다.\n\n지난번에는 하고 싶은 기능을 먼저 늘려 놓고 마무리를 미루곤 했다.\n\n이번에는 목록, 상세, 작성처럼 화면 단위로 나누고 하나가 동작하면 다음으로 넘어가기로 했다.\n\n작게 끝낸 경험이 쌓이면 다음 프로젝트의 범위를 정하기도 쉬워질 것 같다.",
+      "categoryId": 9,
+      "title": "[프로그래머스] 의상",
+      "content": "종류별 의상으로 만들 수 있는 조합의 수를 구하는 문제다.\n\n처음 세운 식은 종류가 3개 이상이면 틀렸다. 둘만 입는 경우가 빠졌기 때문이다.\n\n안 입는 것도 종류마다 하나의 선택이다. 각 종류의 개수에 1을 더해 곱한다.\n\n마지막에 아무것도 안 입는 경우 하나를 뺀다. 모자 2개, 안경 1개면 (2 + 1) × (1 + 1) - 1 = 5다.",
       "images": [
-        "images/post5-1.png"
+        "images/post5-1.png",
+        "images/post5-2.gif"
       ],
-      "createdAt": "2026-12-06"
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": 6,
+      "categoryId": 2,
+      "title": "JSON 파일을 fetch로 불러오기",
+      "content": "data.json을 불러와 글 제목 목록을 그리면서 return await와 catch의 흐름을 정리했다.\n\nfetch의 URL 자리에는 파일 경로를 넣으면 된다. 상대 경로는 JS 파일이 아니라 HTML 페이지가 기준이다.\n\ntry 안에서 return await를 하면 JSON을 읽다가 난 에러도 catch에서 잡힌다.\n\ncatch에 return이 없으면 결과는 undefined라서, 받는 쪽에서 데이터가 없는지 확인해야 한다.\n\nHTML을 file://로 열면 fetch가 막히므로 서버로 열어야 한다.",
+      "images": [
+        "images/post6-1.gif"
+      ],
+      "createdAt": "2026-12-08"
+    },
+    {
+      "id": 7,
+      "categoryId": 7,
+      "title": "해시 라우터로 목록과 상세 나누기",
+      "content": "페이지를 새로 불러오지 않고 주소의 # 뒤를 보고 화면을 바꾼다.\n\n#/는 글 목록, #/posts/{id}는 글 상세를 그린다.\n\n주소가 바뀌면 hashchange 이벤트가 일어나고, 라우터가 주소를 다시 읽어 맞는 화면을 그린다.\n\nhash에서 꺼낸 id는 문자열이라 Number로 바꿔 비교한다.\n\n없는 글 주소는 location.replace로 목록에 돌려보낸다. 방문 기록이 쌓이지 않는다.",
+      "images": [
+        "images/post7-1.gif"
+      ],
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": 8,
+      "categoryId": 3,
+      "title": "아래에서 올라오는 카테고리 선택 창",
+      "content": "글 작성 화면에 position: fixed로 화면을 덮는 배경과 선택 창을 만들었다.\n\nbody에 붙인 배경은 화면을 덮지 않고 작성 화면 아래에 생겼다. position: fixed로 화면에 고정해야 한다.\n\ninset: 0은 top, right, bottom, left를 모두 0으로 주는 것이라 width와 height 없이도 화면을 꽉 채운다.\n\n배경은 #app 안에 붙였다. 화면이 바뀔 때 함께 지워지기 때문이다.\n\nmax-width와 margin: 0 auto를 주면 모바일에서는 화면 폭을 채우고 PC에서는 가운데에 온다.",
+      "images": [
+        "images/post8-1.gif"
+      ],
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": 9,
+      "categoryId": 2,
+      "title": "localStorage에 넣기 전에 사진 줄이기",
+      "content": "localStorage는 사이트당 약 5MB라서, 사진을 긴 변 800px JPEG로 줄여 저장한다.\n\n사진을 불러오는 데 시간이 걸리므로 줄이는 함수를 Promise로 만들었다. 성공하면 resolve, 실패하면 reject를 부른다.\n\nforEach는 await를 기다려 주지 않는다. 그래서 for...of로 바꿨다.\n\nGIF는 캔버스로 줄이면 첫 장면만 남는다. 그대로 넣되 1MB가 넘으면 건너뛴다.\n\n3000×4000 사진(약 1.9MB)이 600×800, 약 147KB가 됐다.",
+      "images": [
+        "images/post9-1.png"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": 10,
+      "categoryId": 9,
+      "title": "[프로그래머스] 문자열 밀기",
+      "content": "문자열 A를 오른쪽으로 몇 번 밀면 B가 되는지 구하는 문제다.\n\n마지막 글자를 맨 앞에 붙여 한 칸씩 밀고 B와 비교했다.\n\nreturn -1을 반복문 안에 두는 버그가 있었다. 예시가 모두 한 번 이하라 우연히 맞았던 것이다.\n\n끝까지 밀어 봤는데도 안 된다는 것은 반복문이 끝난 뒤에야 알 수 있다.\n\nB를 두 번 이어 붙인 문자열에서 A의 위치를 찾는 한 줄 풀이도 있다.",
+      "images": [
+        "images/post10-1.png",
+        "images/post10-2.gif"
+      ],
+      "createdAt": "2026-12-11"
     }
   ]
 }
