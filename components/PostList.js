@@ -1,6 +1,25 @@
 import { createEl } from "../dom.js";
 import { state } from "../state.js";
 
+const STARS = [
+  ["#A78BFA", 9],
+  ["#F59CBC", 13],
+  ["#F6D365", 8],
+  ["#7DB8F5", 12],
+  ["#86D9B5", 10],
+];
+const STAR_PATH =
+  "M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z";
+
+const createDivider = () => {
+  const $divider = createEl("li", "post-divider");
+  $divider.setAttribute("aria-hidden", "true"); // 장식이라 화면 읽기에서 제외
+  $divider.innerHTML = STARS.map(
+    ([color, size]) =>
+      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" stroke="${color}" stroke-width="1.5" stroke-linejoin="round"><path d="${STAR_PATH}"/></svg>`,
+  ).join("");
+  return $divider;
+};
 export const renderPosts = () => {
   const posts = state.data.posts;
   const categories = state.data.categories;
@@ -22,7 +41,8 @@ export const renderPosts = () => {
   const $postList = createEl("ul", "post-list");
   $listArea.appendChild($postList);
 
-  filteredPosts.forEach((post) => {
+  filteredPosts.forEach((post, index) => {
+    if (index > 0) $postList.appendChild(createDivider());
     const $post = createEl("li", "post");
     $postList.appendChild($post);
 
